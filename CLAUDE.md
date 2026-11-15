@@ -5,6 +5,8 @@ the manual, rule-based baseline; this one adds ML-based anomaly detection, threa
 hunting, and log collection across **Azure and AWS**. Azure Policy deploys the Azure
 Monitor Agent to machines in both clouds (AWS machines via Azure Arc); detections move
 from hand-written KQL to ML anomaly detection with MITRE ATT&CK coverage-gap analysis.
+MISP is the threat-intelligence platform: it pushes indicators to Sentinel, its context
+scores anomalies and feeds the AI incident summary, and closed incidents flow back to it.
 The owner reads every change as a diff in VS Code and commits it himself.
 
 Status: scoping. Nothing is built yet.
@@ -20,6 +22,8 @@ Status: scoping. Nothing is built yet.
 
 ## Keep it simple
 
+- **MVP first.** Build only the README's MVP phases until the end-to-end story has run; wave 2 comes after. Every feature must name the problem (P1–P3) or constraint it serves and the metric that shows it. If an idea passes neither, do not build it; mention it to the owner instead.
+- The FinTech Global / EuroPay scenario is fictional. Its numbers are the story, never results.
 - No variables, options or files "for later". If a value is not set by the owner, hard-code it.
 - Everything is Terraform. Use an Azure Verified Module (AVM) where one exists, pinned to an exact version, with `enable_telemetry = false`; otherwise use the native `azurerm`/`azapi` or `aws` resource.
 - Same CI/CD design as `project-Sentinel-SOC` and `project-IaC-Azconfig`: PR runs fmt, validate, Checkov and gitleaks with the read-only CI identity, then plan; merge to main applies with the CD identity after the owner approves `production-demo`.
