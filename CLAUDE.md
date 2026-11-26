@@ -23,9 +23,10 @@ Status: scoping. Nothing is built yet.
 
 ## Keep it simple
 
-- **MVP first.** Build only the README's MVP phases until the end-to-end story has run; wave 2 comes after. Every feature must name the problem (P1–P3) or constraint it serves and the metric that shows it. If an idea passes neither, do not build it; mention it to the owner instead.
+- **MVP first.** Build only the README's MVP phases until the end-to-end story has run; wave 2 comes after. Every feature must name the problem (P1–P4) or constraint it serves and the metric that shows it. If an idea passes neither, do not build it; mention it to the owner instead.
 - The FinTech Global scenario is fictional. Its numbers are the story, never results.
 - How the credentials were stolen is out of scope (that is `project-M365-BEC-IR-Lab`). No EU region, data residency, honeypots or MISP in the MVP; they were cut on purpose (see the README's Design notes).
+- No Entra ID premium licence. The tenant runs on the Entra free tier (its P1/P2 trials are used up), so `SigninLogs`, Identity Protection and Graph activity logs are not available. Do not design anything that needs them; use Key Vault logs, `AzureActivity`, `AuditLogs` and CloudTrail instead.
 - No variables, options or files "for later". If a value is not set by the owner, hard-code it.
 - Everything is Terraform. Use an Azure Verified Module (AVM) where one exists, pinned to an exact version, with `enable_telemetry = false`; otherwise use the native `azurerm`/`azapi` or `aws` resource.
 - Same CI/CD design as `project-Sentinel-SOC` and `project-IaC-Azconfig`: PR runs fmt, validate, Checkov and gitleaks with the read-only CI identity, then plan; merge to main applies with the CD identity after the owner approves `production-demo`.
